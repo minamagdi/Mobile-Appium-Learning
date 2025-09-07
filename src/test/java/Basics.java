@@ -2,11 +2,14 @@ import com.google.common.collect.ImmutableMap;
 import io.appium.java_client.AppiumBy;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
+import io.appium.java_client.service.local.AppiumDriverLocalService;
+import io.appium.java_client.service.local.AppiumServiceBuilder;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.remote.RemoteWebElement;
 import org.testng.annotations.Test;
 
+import java.io.File;
 import java.net.MalformedURLException;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -16,7 +19,6 @@ import java.time.Duration;
 public class Basics {
 
     AndroidDriver driver;
-
 
     @Test
     public void appiumBasics() throws URISyntaxException, MalformedURLException, InterruptedException {
@@ -53,6 +55,25 @@ public class Basics {
 //        longClick(peopleNames);
         canScrollMore("down");
         Thread.sleep(3000);
+
+        AppiumDriverLocalService appiumService = new AppiumServiceBuilder().withAppiumJS(new File("C:\\Users\\Asus\\AppData\\Roaming\\npm\\node_modules\\appium\\build\\lib\\main.js")).withIPAddress("127.0.0.1").usingPort(4723).build();
+        appiumService.start();
+
+        UiAutomator2Options option = new UiAutomator2Options();
+        option.setDeviceName("Mina3");
+        option.setApp("D:\\APPIUM\\Appium_demo\\src\\test\\resources\\ApiDemos-debug.apk");
+        driver = new AndroidDriver(new URI("http://127.0.0.1:4723/").toURL(), option);
+
+        driver.quit();
+        appiumService.stop();
+        /*
+         * open appium server
+         * initiate driver
+         * run test
+         * close driver
+         * close server
+         * */
+
     }
 
     public void click(By locator) {
