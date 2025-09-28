@@ -1,11 +1,9 @@
 import io.appium.java_client.AppiumBy;
 import org.openqa.selenium.By;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.Test;
+import tests.BaseTest;
 
-import java.time.Duration;
-
-public class Demo extends BaseTest{
+public class Demo extends BaseTest {
 
     @Test
     public void demo() {

@@ -1,0 +1,7 @@
+{
+  "personalWifiName": "mina_wifi",
+  "companyWifiName": {
+    "mainWifiName": "main-wifi",
+    "secondaryWifiName": "secondary-wifi"
+  }
+}
